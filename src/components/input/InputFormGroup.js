@@ -3,10 +3,6 @@ import InputText from "./InputText";
 
 
 class InputFormGroup extends Component{
-    constructor(props){
-        super(props);
-    }
-
     renderLabel(){
         if(this.props.label == "" || this.props.label == null){
             return ""

@@ -560,8 +560,7 @@ preparePieChartData = () => {
 
   render() {
     const { lowStockItems, loading, error, todaysSalesCount, totalCategories, todaysProfit, totalEmployees , totalProducts, recentSoldProducts  } = this.state;
-
-    
+    // const { lowStockItems, loading, error, todaysSalesCount, totalCategories, todaysProfit, totalEmployees , totalProducts, recentSoldProducts  } = this.state;
     
     return (
       
@@ -577,7 +576,7 @@ preparePieChartData = () => {
     <div className="icon">
         <img src={sells} alt="Total Sales" />
     </div>
-</div>
+    </div>
           <div className="customer-card card-1">
             <div className="customer-info">
             <h2>{this.state.todaysSalesCount}</h2> {/* Display today's sales count */}             
@@ -633,9 +632,9 @@ preparePieChartData = () => {
             <Pie data={this.preparePieChartData()} />
           </div>
           <div className="chart" style={{ flex: 1, padding: "1rem", background: "rgba(0,0,0,0.05)", borderRadius: "10px", boxShadow: "0 0px 3px rgba(0,0,0,1.5)" }}>
-  <h3>Sales in Last 7 Days</h3>
-  <Bar height={"300px"} data={this.barData()} options={this.barOptions} />
-</div>
+    <h3>Sales in Last 7 Days</h3>
+    <Bar height={"300px"} data={this.barData()} options={this.barOptions} />
+    </div>
         </div>
 
         {/* Low Stock Table */}
@@ -674,31 +673,31 @@ preparePieChartData = () => {
 
           {/* Recently Sold Products */}
           <div className="" style={{ marginTop: "10px", borderRadius: "10px", boxShadow: "0 0px 3px rgba(0,0,0,1.5)" }}>
-  <h3 style={{ padding: "20px" }}>Recently Sales Products</h3>
-  <div className="container mx-auto p-4" style={{ marginRight: "10px" }}>
-    <table className="table-auto">
-      <thead>
-        <tr>
-          <th className="">Product Name</th>
-          <th className="">Category</th>
-          <th className="">Price</th>
-        </tr>
-      </thead>
-      <tbody>
-  {this.state.recentSoldProducts.map((item) => (
-    <tr key={item.id} className="text-center">
-      <td className="border border-gray-300 px-4 py-2">{item.name}</td>
-      <td className="border border-gray-300 px-4 py-2">{item.category}</td>
-      <td className="border border-gray-300 px-4 py-2">₹ {Number(item.amount).toFixed(2)}</td>
-      </tr>
-  ))}
-</tbody>
-    </table>
-  </div>
-</div>
-        </div>
+      <h3 style={{ padding: "20px" }}>Recently Sales Products</h3>
+      <div className="container mx-auto p-4" style={{ marginRight: "10px" }}>
+        <table className="table-auto">
+          <thead>
+            <tr>
+              <th className="">Product Name</th>
+              <th className="">Category</th>
+              <th className="">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+      {this.state.recentSoldProducts.map((item) => (
+        <tr key={item.id} className="text-center">
+          <td className="border border-gray-300 px-4 py-2">{item.name}</td>
+          <td className="border border-gray-300 px-4 py-2">{item.category}</td>
+          <td className="border border-gray-300 px-4 py-2">₹ {Number(item.amount).toFixed(2)}</td>
+          </tr>
+      ))}
+    </tbody>
+        </table>
       </div>
-    );
+    </div>
+            </div>
+          </div>
+        );
   }
 }
 

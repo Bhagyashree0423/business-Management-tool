@@ -2,10 +2,6 @@ import React, { Component } from "react";
 import SelectInput from "./SelectInput";
 
 class SelectFormGroup extends Component {
-  constructor(props) {
-    super(props);
-  }
-
   renderLabel() {
     if (!this.props.label) {
       return "";

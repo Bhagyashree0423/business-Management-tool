@@ -5,11 +5,6 @@ import SearchActionTd from "../table/SearchTableActionTd";
 
 
 class SearchDataTable extends Component{
-    constructor(props){
-        super(props);
-    }
-
-
     render(){
         return (
             <table className={this.props.className}>

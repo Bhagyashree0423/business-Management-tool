@@ -3,11 +3,6 @@ import ThTag from "./ThTag";
 
 
 class TableHead extends Component{
-    constructor(props){
-        super(props);
-    }
-
-
     render(){
         return (
             <thead>

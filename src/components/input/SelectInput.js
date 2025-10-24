@@ -1,10 +1,6 @@
 import React, { Component } from "react";
 
 class SelectInput extends Component {
-  constructor(props) {
-    super(props);
-  }
-
   render() {
     return (
       <select

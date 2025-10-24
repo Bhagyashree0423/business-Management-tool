@@ -3,10 +3,6 @@ import { Link } from "react-router-dom";
 
 
 class NavLiTag extends Component{
-    constructor(props){
-        super(props);
-    }
-
     render(){
         return (
             <li className="nav-item active">

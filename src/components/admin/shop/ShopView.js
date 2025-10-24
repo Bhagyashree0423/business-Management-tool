@@ -4,11 +4,6 @@ import AnchorTag from "../../../components/Anchortag";
 
 
 class ShopView extends Component{
-    constructor(props){
-        super(props);
-    }
-
-
     render(){
         return (
             <div className=" mx-auto">
