@@ -3,11 +3,6 @@ import "../../style/admin.css";
 
 
 class ProfilePage extends Component{
-    constructor(props){
-        super(props);
-    }
-
-
     render(){
         return (
             <div className="admin-content mx-auto">

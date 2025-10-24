@@ -15,10 +15,6 @@ import InvoiceList from "../../../components/customer/InvoiceList";
 import ProductSellPage from "../../../components/customer/ProductSell";
 
 class CustomerShopPage extends Component {
-  constructor(props) {
-    super(props);
-  }
-
   render() {
     return (
       <div className="w-100">

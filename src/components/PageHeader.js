@@ -2,11 +2,6 @@ import React, {Component} from "react";
 
 
 class PageHeader extends Component{
-    constructor(props){
-        super(props);
-    }
-
-
     render(){
         return (
                 <div className="w-100 mb-5">

@@ -8,7 +8,6 @@ import emp from "./emp.png";
 import cat from "./category.png";
 import sells from "./sells.png";
 import box from "./box.png"
-import profit from "./profit.png";
 
 ChartJS.register(ArcElement, Tooltip, Legend, BarElement, CategoryScale, LinearScale);
 
@@ -18,7 +17,7 @@ class DashboardPage extends Component {
     loading: true,
     error: null,
     totalCategories: 0, // State for total categories
-    todaysProfit: 0, // State for today's profit
+    _todaysProfit: 0, // State for today's profit
     totalEmployees: 0, // State for total employees
     totalProducts: 0, // New state for total products
     recentSoldProducts: [] ,// New state for recently sold products

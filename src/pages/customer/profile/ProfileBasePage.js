@@ -5,11 +5,6 @@ import PasswordResetForm from "../../../components/profile/PasswordReset";
 
 
 class ProfileBasePage extends Component{
-    constructor(props){
-        super(props);
-    }
-
-
     render(){
         return (
             <div className="w-100">
