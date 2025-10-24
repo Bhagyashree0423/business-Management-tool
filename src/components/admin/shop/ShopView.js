@@ -11,7 +11,7 @@ class ShopView extends Component{
 
     render(){
         return (
-            <div className="admin-content mx-auto">
+            <div className=" mx-auto">
                 <div className="w-100 mb-5">
                     <AnchorTag link="/admin/shop/shop-list" className="btn btn-primary float-right" itemValue="Back to Shop List"></AnchorTag>
                     <h4>Shop Details</h4>

@@ -1,0 +1,67 @@
+.card-container {
+    display: grid;
+    /* Use CSS Grid for layout */
+    grid-template-columns: repeat(4, 1fr);
+    /* 4 equal columns */
+    gap: 10px;
+    /* Spacing between the boxes */
+    /* padding: 20px; */
+}
+
+.customer-card {
+    background-color: #f7941d;
+    /* Orange background similar to the image */
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 300px;
+    cursor: pointer;
+}
+
+.customer-card:hover {
+
+    color: white;
+}
+
+.customer-info h1 {
+    margin: 0;
+    font-size: 48px;
+}
+
+.customer-info p {
+    margin: 0;
+    font-size: 18px;
+}
+
+
+.icon img {
+    margin-left: 80px;
+    width: 50%;
+    height: 50%;
+
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.card-1 {
+    background-color: rgb(101, 196, 29);
+}
+
+.card-2 {
+    background-color: rgb(208, 226, 9);
+}
+
+.card-3 {
+    background-color: rgb(255, 0, 0);
+}
+
+.card-4 {
+    background-color: #007bff;
+}
+
+.card-5 {
+    background-color: #e821b0;
+}

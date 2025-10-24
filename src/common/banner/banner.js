@@ -1,43 +1,44 @@
-import React, {Component} from "react";
+import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
-import { ErrorSvg, WarringSvg, InfoSvg, SuccessSvg, ExitSvg } from "./icons";
+import { ErrorIcon, WarningIcon, InfoIcon, SuccessIcon } from "./icons";
 
-class Banner extends Component{
-    static propTypes = {
-        type: PropTypes.oneOf(["error", "warning", "info", "success"]).isRequired,
-        onClose: PropTypes.func,
-        icon: PropTypes.node,
-        message: PropTypes.string
-    };
+const Banner = ({ type, message }) => {
+  const [isVisible, setIsVisible] = useState(false);
 
-    static defaultProps = {
-        onClose: () => {},
-        icon: null,
-        message: ""
-    };
-
-    types = {
-        "error": {icon: <ErrorSvg />, exitButton:  <ExitSvg color="#BF1D08" />, className: "alert alert-danger"},
-        "warning": {icon: <WarringSvg />, exitButton:  <ExitSvg color="#573B00" />, className: "alert alert-warning"},
-        "info": {icon: <InfoSvg />, exitButton:  <ExitSvg color="#006FBB" />, className: "alert alert-info"},
-        "success": {icon: <SuccessSvg />, exitButton:  <ExitSvg color="#108043" />, className: "alert alert-success"},
+  useEffect(() => {
+    if (message) {
+      setIsVisible(true);
     }
+  }, [message]);
 
-    
+  if (!isVisible || !message) return null;
 
-    render(){
-        const { type, onClose, icon, message } = this.props;
-        const banner = this.types[type];
+  const types = {
+    error: { icon: <ErrorIcon />, className: "alert alert-danger" },
+    warning: { icon: <WarningIcon />, className: "alert alert-warning text-truncate" },
+    info: { icon: <InfoIcon />, className: "alert alert-info" },
+    success: { icon: <SuccessIcon />, className: "alert alert-success" },
+  };
 
-        return (
-            <div className={banner.className} role="alert">
-                <span>{message}</span>
-                <button type="button" class="close" onClick={onClose}>
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-        ) 
-    }
-}
+  const banner = types[type];
+
+  return (
+    <div className="banner-popup fixed-top d-flex justify-content-end p-3">
+      <div className={`${banner.className} d-flex align-items-center p-3 shadow fade-in`}>
+        {banner.icon}
+        <span className="mx-2 flex-grow-1">{message}</span>
+      </div>
+    </div>
+  );
+};
+
+Banner.propTypes = {
+  type: PropTypes.oneOf(["error", "warning", "info", "success"]).isRequired,
+  message: PropTypes.string,
+};
+
+Banner.defaultProps = {
+  message: "",
+};
 
 export default Banner;

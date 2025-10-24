@@ -1,50 +1,62 @@
-import React, {Component} from "react";
+import React, { Component } from "react";
 import TableHead from "./TableHead";
-import TdTag from "./TdTag"
+import TdTag from "./TdTag";
 
+class Table extends Component {
+  renderAction(data) {
+    const { renderActionLink, linkPrefix, isView, isDelete, handleDelete } = this.props;
 
-class Table extends Component{
-    constructor(props){
-        super(props);
+    if (this.props.allowAction && renderActionLink) {
+      return (
+        <TdTag
+          value={renderActionLink(data)} // Ensure pid is correctly passed
+          linkPrefix={linkPrefix}
+          isLinked={true}
+          isView={isView}
+          isDelete={isDelete}
+          handleDelete={handleDelete}
+        />
+      );
     }
+  }
 
-    renderAction(data){
-        if(this.props.allowAction){
-            return <TdTag value={data["id"]} isLinked="true" linkPrefix={this.props.actionLinkPrefix}></TdTag>
-        }
-    }
+  render() {
+    const { tableData, columnList, className, emptyMessage } = this.props;
 
-
-    render(){
-        return (
-            <table className={this.props.className}>
-                <TableHead columnList={this.props.columnList}></TableHead>
-                <tbody>
-                    {
-                        this.props.tableData.map((data, index) => {
-                            return (
-                            <tr key={index}>
-                                {
-                                    Object.keys(data).map((key, index) => {
-                                        return <TdTag key={index} value={data[key]} isLinked="false"></TdTag>
-                                    })
-                                }
-
-                                {this.renderAction(data)}
-                                
-                                
-                            </tr>
-                            )
-                        })
-                    }
-                </tbody>
-            </table>
-        ) 
-    }
+    return (
+      <table className={className}>
+        <TableHead columnList={columnList} />
+        <tbody>
+          {tableData.length > 0 ? (
+            tableData.map((data, index) => (
+              <tr key={index}>
+                {Object.entries(data)
+                  .filter(([key]) => key !== "pid" && key !== "eid" && key !== "cid")
+                  .map(([key, value], idx) => (
+                    <TdTag key={idx} value={value} isLinked={false} />
+                  ))}
+                {this.renderAction(data)} 
+              </tr>
+            ))
+          ) : (
+            <tr>
+              <td colSpan={columnList.length}>{emptyMessage || "No data available"}</td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    );
+  }
 }
 
 Table.defaultProps = {
-    allowAction: true
-}
+  allowAction: true,
+  columnList: [],
+  emptyMessage: "No data available",
+  linkPrefix: "",
+  renderActionLink: (data) => data.pid, // Ensure pid is returned for navigation
+  isView: true,
+  isDelete: true,
+};
 
 export default Table;

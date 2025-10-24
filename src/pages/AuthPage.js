@@ -13,16 +13,16 @@ class AuthPage extends Component{
     }
 
     render(){
-        if(this.props.location.pathname == "/login"){
+        if(this.props.location.pathname === "/login"){
             return <LoginForm></LoginForm>
         }
-        else if(this.props.location.pathname == "/registration"){
+        else if(this.props.location.pathname === "/registration"){
             return <RegistrationForm></RegistrationForm>
         }
-        else if(this.props.location.pathname == "/password-reset-account-verify"){
+        else if(this.props.location.pathname === "/password-reset-account-verify"){
             return <PasswordResetVerifyForm></PasswordResetVerifyForm>
         }
-        else if(this.props.location.pathname == "/password-reset"){
+        else if(this.props.location.pathname === "/password-reset"){
             return <PasswordResetForm></PasswordResetForm>
         }
         
