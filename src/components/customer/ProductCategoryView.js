@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useLocation } from "react-router-dom";
+// eslint-disable-next-line no-unused-vars
 import { getDatabase, ref, get, update, set } from "firebase/database";
 import { app } from "../../firebase/firebase";
 import InputFormGroup from "../input/InputFormGroup";
-import SelectFormGroup from "../input/SelectFormGroup";
 import Banner from "../../common/banner/banner";
 import "react-datepicker/dist/react-datepicker.css";
 import AnchorTag from "../../components/Anchortag";

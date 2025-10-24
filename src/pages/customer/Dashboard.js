@@ -559,6 +559,7 @@ preparePieChartData = () => {
 };
 
   render() {
+    // eslint-disable-next-line no-unused-vars
     const { lowStockItems, loading, error, todaysSalesCount, totalCategories, todaysProfit, totalEmployees , totalProducts, recentSoldProducts  } = this.state;
     // const { lowStockItems, loading, error, todaysSalesCount, totalCategories, todaysProfit, totalEmployees , totalProducts, recentSoldProducts  } = this.state;
     

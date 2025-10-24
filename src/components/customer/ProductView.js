@@ -27,7 +27,7 @@ const ProductView = () => {
     }
     fetchProductDetails();
     fetchCategories();
-  }, [pid]);
+  }, [pid,fetchProductDetails]);
 
 
   const fetchProductDetails = async () => {

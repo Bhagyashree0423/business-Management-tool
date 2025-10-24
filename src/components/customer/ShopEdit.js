@@ -3,6 +3,7 @@ import AnchorTag from "../../components/Anchortag";
 import TextFormGroup from "../../common/components/textFormGroup";
 import Banner from "../../common/banner/banner";
 import RoleProtectedPage from "../../components/RoleProtectedPage";
+// eslint-disable-next-line no-unused-vars
 import { getDatabase, ref, get, set, update, child } from "firebase/database";
 import { app } from "../../firebase/firebase";
 

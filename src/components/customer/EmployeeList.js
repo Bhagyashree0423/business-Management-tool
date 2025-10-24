@@ -62,7 +62,7 @@ const EmployeeList = () => {
       setSelectedRole(role);
   
       handleSearch(name, email, role);
-    }, [location.search]);
+    }, [location.search,handleSearch]);
 
 //for role based access
     const fetchUserData = async (uid) => {

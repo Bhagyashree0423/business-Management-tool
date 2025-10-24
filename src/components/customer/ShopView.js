@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import AnchorTag from "../../components/Anchortag";
 import InputFormGroup from "../input/InputFormGroup";
 import RoleProtectedPage from "../../components/RoleProtectedPage";
 import { getDatabase, ref, get } from "firebase/database";

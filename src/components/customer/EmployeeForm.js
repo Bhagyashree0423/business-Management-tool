@@ -9,6 +9,7 @@ import { app } from "../../firebase/firebase";
 import RoleProtectedPage from "../../components/RoleProtectedPage"; 
 
 const EmployeeForm = () => {
+    // eslint-disable-next-line no-unused-vars
     const [empid, setEmpId] = useState("");
     const [empname, setEmpName] = useState("");
     const [email, setEmail] = useState("");
@@ -18,7 +19,7 @@ const EmployeeForm = () => {
     const [password, setPassword] = useState("");
     const [salary, setSalary] = useState("");
     const [role, setRole] = useState("");
-
+// eslint-disable-next-line no-unused-vars
     const [user, setUser] = useState(null);
     const [isAdmin, setIsAdmin] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -121,6 +122,7 @@ const EmployeeForm = () => {
         }
 
         const db = getDatabase(app);
+        // eslint-disable-next-line no-unused-vars
         const employeesRef = ref(db, "users/employees");
         const auth = getAuth(app);
 

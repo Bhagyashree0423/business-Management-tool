@@ -1,5 +1,5 @@
 import React, { useState } from "react";  
-import { Link } from "react-router-dom";  
+// import { Link } from "react-router-dom";  
 import { signInWithEmailAndPassword } from "firebase/auth";  
 import { auth } from "../../firebase/firebase";  
 import { getDatabase, ref, get } from "firebase/database";  
@@ -37,6 +37,7 @@ const LoginForm = (props) => {
       } else {  
         const employeeSnapshot = await get(employeeRef);  
         if (employeeSnapshot.exists()) {  
+          // eslint-disable-next-line no-unused-vars
           userData = employeeSnapshot.val();  
           role = 'employee'; // Employee found  
         } else {  
