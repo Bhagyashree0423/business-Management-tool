@@ -20,16 +20,6 @@ const ProductView = () => {
   const [showSuccessMsg, setShowSuccessMsg] = useState(false);
   const [showErrorMsg, setShowErrorMsg] = useState(false);
 
-  useEffect(() => {
-    if (!pid) {
-      console.error("🚨 Product ID (pid) is missing from URL");
-      return;
-    }
-    fetchProductDetails();
-    fetchCategories();
-  }, [pid,fetchProductDetails]);
-
-
   const fetchProductDetails = async () => {
     const db = getDatabase(app);
     const productRef = ref(db, `products/${pid}`);
@@ -110,6 +100,17 @@ const ProductView = () => {
       }, 5000);
     }
 
+  useEffect(() => {
+    if (!pid) {
+      console.error("🚨 Product ID (pid) is missing from URL");
+      return;
+    }
+    fetchProductDetails();
+    fetchCategories();
+  }, [pid,fetchProductDetails]);
+
+
+  
     const requiredFields = ["productName", "category", "importDate", "buyingPrice", "sellingPrice", "quantity", "stockAlertThreshold"];
     const missingFields = requiredFields.filter(field => !product[field] || product[field] === "");
 

@@ -17,16 +17,7 @@ const ProductCategoryView = () => {
   const [successMessage, setSuccessMessage] = useState("");
   const [showSuccessMsg, setShowSuccessMsg] = useState(false);
   const [showErrorMsg, setShowErrorMsg] = useState(false);
-
-  useEffect(() => {
-    if (!cid) {
-      console.error("🚨 Category ID (cid) is missing from URL");
-      return;
-    }
-    fetchCategoryDetails();
-  }, [cid]);
-
-
+  
   const fetchCategoryDetails = async () => {
     const db = getDatabase(app);
     const dbref = ref(db, `productcategory/${cid}`);
@@ -105,6 +96,13 @@ const ProductCategoryView = () => {
     }
   };
 
+  useEffect(() => {
+    if (!cid) {
+      console.error("🚨 Category ID (cid) is missing from URL");
+      return;
+    }
+    fetchCategoryDetails();
+  }, [cid,fetchCategoryDetails]);
 
   if (!category) {
     return <div>Loading...</div>;

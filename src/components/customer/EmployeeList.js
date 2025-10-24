@@ -11,6 +11,7 @@ import { useLocation, useHistory } from "react-router-dom";
 import RoleProtectedPage from "../../components/RoleProtectedPage"; 
 
 const EmployeeList = () => {
+  // eslint-disable-next-line no-unused-vars
   const [user, setUser] = useState(null);
   const [employees, setEmployees] = useState([]);
   const [filteredEmployees, setFilteredEmployees] = useState([]);
@@ -35,36 +36,7 @@ const EmployeeList = () => {
     { name: "View Only" }
   ];
 
-  useEffect(() => {
-    const storedUser = JSON.parse(localStorage.getItem("user"));
-    if (storedUser?.uid) {
-      setUser(storedUser);
-      fetchUserData(storedUser.uid);
-      fetchEmployees();
-    } else {
-      setErrorMessage("No user selected for viewing.");
-      setIsLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    fetchEmployees();
-  }, []);
-
-  useEffect(() => {
-      const query = new URLSearchParams(location.search);
-      const name = query.get("name") || "";
-      const email = query.get("email") || "";
-      const role = query.get("role") || "";
-  
-      setSearchName(name);
-      setSearchEmail(email);
-      setSelectedRole(role);
-  
-      handleSearch(name, email, role);
-    }, [location.search,handleSearch]);
-
-//for role based access
+  //for role based access
     const fetchUserData = async (uid) => {
       const db = getDatabase(app);
       // Check both possible locations for user data
@@ -205,6 +177,35 @@ const EmployeeList = () => {
     query.set("role", name === "selectedRole" ? value : selectedRole);
     history.push({ search: query.toString() });
   };
+  
+  useEffect(() => {
+    const storedUser = JSON.parse(localStorage.getItem("user"));
+    if (storedUser?.uid) {
+      setUser(storedUser);
+      fetchUserData(storedUser.uid);
+      fetchEmployees();
+    } else {
+      setErrorMessage("No user selected for viewing.");
+      setIsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchEmployees();
+  }, []);
+
+  useEffect(() => {
+      const query = new URLSearchParams(location.search);
+      const name = query.get("name") || "";
+      const email = query.get("email") || "";
+      const role = query.get("role") || "";
+  
+      setSearchName(name);
+      setSearchEmail(email);
+      setSelectedRole(role);
+  
+      handleSearch(name, email, role);
+    }, [location.search,handleSearch]);
 
   return (
     <RoleProtectedPage 

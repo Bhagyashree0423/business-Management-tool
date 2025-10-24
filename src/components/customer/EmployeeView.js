@@ -20,7 +20,7 @@ const EmployeeView = () => {
   const [successMessage, setSuccessMessage] = useState("");
   const [showSuccessMsg, setShowSuccessMsg] = useState(false);
   const [showErrorMsg, setShowErrorMsg] = useState(false);
-
+// eslint-disable-next-line no-unused-vars
   const [user, setUser] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -30,31 +30,6 @@ const EmployeeView = () => {
     { name: "Product Handling" },
     { name: "View Only" }
   ];
-
-  useEffect(() => {
-    const storedUser = JSON.parse(localStorage.getItem("user"));
-    if (storedUser?.uid) {
-      setUser(storedUser);
-      fetchUserData(storedUser.uid);
-    } else {
-      setErrorMessage("No user selected for viewing.");
-      setIsLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!eid) {
-      console.error("🚨 Employee ID (eid) is missing from URL");
-      return;
-    }
-    fetchEmployeeDetails();
-  }, [eid]);
-
-  useEffect(() => {
-    if (employee?.birthdate) {
-      calculateAge(employee.birthdate);
-    }
-  }, [employee?.birthdate]);
 
   //for role based access
   const fetchUserData = async (uid) => {
@@ -171,6 +146,33 @@ const EmployeeView = () => {
       }, 5000);
     }
   };
+
+  useEffect(() => {
+    const storedUser = JSON.parse(localStorage.getItem("user"));
+    if (storedUser?.uid) {
+      setUser(storedUser);
+      fetchUserData(storedUser.uid);
+    } else {
+      setErrorMessage("No user selected for viewing.");
+      setIsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!eid) {
+      console.error("🚨 Employee ID (eid) is missing from URL");
+      return;
+    }
+    fetchEmployeeDetails();
+  }, [eid,fetchEmployeeDetails]);
+
+  useEffect(() => {
+    if (employee?.birthdate) {
+      calculateAge(employee.birthdate);
+    }
+  }, [employee?.birthdate]);
+
+  
 
   if (!employee) {
     return <div>Loading...</div>;

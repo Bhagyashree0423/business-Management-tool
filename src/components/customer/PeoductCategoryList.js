@@ -13,15 +13,6 @@ const ProductCategoryList = () => {
 
   const columnList = ["Category ID", "Name", "Total Product", "Action"]; // Removed "CID"  
 
-  useEffect(() => {  
-    fetchCategories();  
-    fetchProducts();  
-  }, []);  
-
-  useEffect(() => {  
-    updateCategoryCounts();  
-  }, [products]);  
-
   const fetchCategories = async () => {  
     const db = getDatabase(app);  
     const dbRef = ref(db, "productcategory");  
@@ -79,6 +70,15 @@ const ProductCategoryList = () => {
     }));  
     setCategories(categoryCounts);  
   };  
+
+  useEffect(() => {  
+    fetchCategories();  
+    fetchProducts();  
+  }, []);  
+
+  useEffect(() => {  
+    updateCategoryCounts();  
+  }, [products,updateCategoryCounts]);  
 
   return (  
     <div className="admin-content mx-auto">  

@@ -25,24 +25,6 @@ const ProductList = () => {
 
   const columnList = ["Product ID", "Name", "Category Name", "Import Date", "Selling Price", "In Stock", "Action"];
 
-  useEffect(() => {
-    fetchProducts();
-    fetchCategories();
-  }, []);
-
-  useEffect(() => {
-    const query = new URLSearchParams(location.search);
-    const name = query.get("name") || "";
-    const category = query.get("category") || "";
-    const price = query.get("price") || "";
-
-    setSearchName(name);
-    setSearchCategory(category);
-    setSearchPrice(price);
-
-    handleSearch(name, category, price);
-  }, [location.search]);
-
   const fetchProducts = async () => {
     const db = getDatabase(app);
     const dbRef = ref(db, "products");
@@ -162,6 +144,24 @@ const ProductList = () => {
     query.set("price", name === "searchPrice" ? value : searchPrice);
     history.push({ search: query.toString() });
   };
+  
+  useEffect(() => {
+    fetchProducts();
+    fetchCategories();
+  }, []);
+
+  useEffect(() => {
+    const query = new URLSearchParams(location.search);
+    const name = query.get("name") || "";
+    const category = query.get("category") || "";
+    const price = query.get("price") || "";
+
+    setSearchName(name);
+    setSearchCategory(category);
+    setSearchPrice(price);
+
+    handleSearch(name, category, price);
+  }, [location.search,handleSearch]);
 
   return (
     <div className="admin-content mx-auto">

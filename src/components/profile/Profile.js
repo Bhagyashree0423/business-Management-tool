@@ -22,16 +22,6 @@ const Profile = () => {
   const [showSuccessMsg, setShowSuccessMsg] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
 
-  useEffect(() => {
-    const storedUser = JSON.parse(localStorage.getItem("user"));
-    if (storedUser?.uid) {
-      setUser(storedUser);
-      fetchUserData(storedUser.uid);
-    } else {
-      setErrorMessage("No user selected for viewing.");
-    }
-  }, []);
-
   const fetchUserData = async (uid) => {
     const db = getDatabase(app);
     const refs = [
@@ -117,6 +107,16 @@ const Profile = () => {
       console.error("Error updating user:", error);
     }
   };
+  
+  useEffect(() => {
+    const storedUser = JSON.parse(localStorage.getItem("user"));
+    if (storedUser?.uid) {
+      setUser(storedUser);
+      fetchUserData(storedUser.uid);
+    } else {
+      setErrorMessage("No user selected for viewing.");
+    }
+  }, [fetchUserData]);
 
   return (
     <div className="admin-content mx-auto">

@@ -5,6 +5,7 @@ import { getDatabase, ref, get, push } from "firebase/database";
 import { app } from "../../firebase/firebase";
 
 const ProductCategoryForm = () => {
+  // eslint-disable-next-line no-unused-vars
   const [categoryId, setCategoryId] = useState("");
   const [categoryName, setCategoryName] = useState("");
   const [successMessage, setSuccessMessage] = useState("");

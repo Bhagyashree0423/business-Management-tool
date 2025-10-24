@@ -9,6 +9,7 @@ import { getDatabase, ref, push, get } from "firebase/database";
 import { app } from "../../firebase/firebase";
 
 const ProductForm = () => {
+  // eslint-disable-next-line no-unused-vars
   const [productId, setProductId] = useState("");
   const [productName, setProductName] = useState("");
   const [importDate, setImportDate] = useState(null);
