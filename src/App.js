@@ -19,7 +19,7 @@ function App() {
       <Router>  
         <Switch>  
           <Route exact path="/">  
-            <Redirect to="/app/dashboard"/>   
+            <Redirect to="/login"/>   
           </Route>  
           <Route path="/app">  
             <RoleProtectedPage userRole={userRole} loading={loading} error={error}>  
