@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import AnchorTag from "../../components/Anchortag";
 import Banner from "../../common/banner/banner"; // ✅ Import Banner for alerts  
 import DatePicker from "react-datepicker";
@@ -34,17 +34,6 @@ const EmployeeForm = () => {
         { name: "Product Handling" },
         { name: "View Only" },
     ];
-
-    useEffect(() => {
-        const storedUser = JSON.parse(localStorage.getItem("user"));
-        if (storedUser?.uid) {
-          setUser(storedUser);
-          fetchUserData(storedUser.uid);
-        } else {
-          setErrorMessage("No user selected for viewing.");
-          setIsLoading(false);
-        }
-      }, []);
 
     //for role based access
     const fetchUserData = async (uid) => {
@@ -183,6 +172,17 @@ const EmployeeForm = () => {
             setTimeout(() => setShowErrorMsg(false), 5000);
         }
     };
+    
+    useEffect(() => {
+        const storedUser = JSON.parse(localStorage.getItem("user"));
+        if (storedUser?.uid) {
+          setUser(storedUser);
+          fetchUserData(storedUser.uid);
+        } else {
+          setErrorMessage("No user selected for viewing.");
+          setIsLoading(false);
+        }
+      }, [fetchUserData]);
 
     return (
         <RoleProtectedPage 

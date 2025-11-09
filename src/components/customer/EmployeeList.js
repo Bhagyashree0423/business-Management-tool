@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import AnchorTag from "../../components/Anchortag";
 import InputFormGroup from "../../components/input/InputFormGroup";
 import SelectFormGroup from "../../components/input/SelectFormGroup";
@@ -140,7 +140,7 @@ const EmployeeList = () => {
   // // }, 5000);
   // };
 
-  const handleSearch = (name, email, role) => {
+  const handleSearch = useCallback((name, email, role) => {
     const filteredEmployees = employees.filter((employee) => {
       const matchesName = name ? employee.empname.toLowerCase().includes(name.toLowerCase()) : true;
       const matchesEmail = email ? employee.email.toLowerCase().includes(email.toLowerCase()) : true;
@@ -163,7 +163,7 @@ const EmployeeList = () => {
     }
 
     setFilteredEmployees(filteredEmployees);
-  };
+  });
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -177,7 +177,7 @@ const EmployeeList = () => {
     query.set("role", name === "selectedRole" ? value : selectedRole);
     history.push({ search: query.toString() });
   };
-  
+
   useEffect(() => {
     const storedUser = JSON.parse(localStorage.getItem("user"));
     if (storedUser?.uid) {

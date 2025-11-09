@@ -18,10 +18,19 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+// const analytics = getAnalytics(app);
 const auth = getAuth(app);
 const db = getFirestore(app);  // Firestore Database
 const realtimeDb = getDatabase(app);  // Realtime Database
+
+let analytics = null;
+if (typeof window !== "undefined" && process.env.NODE_ENV === "production") {
+  try {
+    analytics = getAnalytics(app);
+  } catch (e) {
+    console.warn("Analytics disabled:", e);
+  }
+}
 
 // Export Firebase Services Individually
 export { app, auth, db, realtimeDb, analytics };
